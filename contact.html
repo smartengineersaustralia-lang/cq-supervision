@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Contact & Book · CQ Supervision</title>
+<meta name="description" content="Book a session, pick a time on the calendar, or send an enquiry to CQ Supervision.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/layout.css">
+<link rel="stylesheet" href="styles/components.css">
+</head>
+<body>
+
+<nav class="site-nav">
+<div class="nav-inner">
+<a href="index.html" class="nav-logo">CQ <span>Supervision</span></a>
+<div class="nav-links">
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="services.html">Services</a>
+<a href="journal.html">Journal</a>
+<a href="contact.html" class="active">Contact</a>
+<a href="contact.html" class="nav-cta">Book a Conversation</a>
+</div>
+<button class="nav-mobile-toggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+</div>
+</nav>
+
+<div class="mobile-menu">
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="services.html">Services</a>
+<a href="journal.html">Journal</a>
+<a href="contact.html">Contact</a>
+<a href="contact.html" class="btn btn-primary" style="font-size:12px;padding:14px 32px;font-style:normal">Book a Conversation</a>
+</div>
+
+<div style="padding-top:calc(var(--nav-h) + clamp(40px,6vw,80px));padding-bottom:clamp(40px,6vw,80px);background:var(--surface-alt)">
+<div class="container">
+<div class="tag fade-in" style="margin-bottom:24px">Get in Touch</div>
+<h1 class="fade-in delay-1" style="font-size:clamp(44px,7vw,96px);line-height:0.95;font-weight:300;letter-spacing:-0.02em">Let's Start a<br><em style="color:var(--accent)">Conversation.</em></h1>
+<p class="fade-in delay-2" style="font-size:clamp(15px,1.4vw,18px);color:var(--text-muted);max-width:480px;margin-top:24px;line-height:1.8;font-weight:300">Whether you're ready to begin, curious about what supervision can offer, or not sure where to start — I'd love to hear from you.</p>
+</div>
+</div>
+
+<section class="section">
+<div class="container">
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);align-items:start;margin-bottom:clamp(48px,7vw,100px)">
+
+<div>
+<div class="eyebrow fade-in-left" style="margin-bottom:8px">Step 1 — Pick a Time</div>
+<h2 class="fade-in-left delay-1" style="font-size:clamp(26px,3vw,40px);font-weight:300;margin-bottom:20px">Choose your preferred<br><em>date &amp; time.</em></h2>
+<p class="fade-in-left delay-2" style="font-size:13px;color:var(--text-muted);margin-bottom:24px;line-height:1.75">Monday–Thursday, 9am–4pm AEST. Select a date, then a time slot. Sessions via Zoom, Microsoft Teams, or phone.</p>
+
+<div class="cal-selection-display fade-in-left delay-2" id="cal-selection-display">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+<span id="cal-selected-time">—</span>
+</div>
+
+<div class="booking-calendar-wrap fade-in-left delay-3">
+<div id="bookingCalendar"></div>
+<div class="cal-availability-note">Available Mon–Thu · 9am–4pm AEST · Online via Zoom, Teams or phone</div>
+</div>
+</div>
+
+<div>
+<div class="eyebrow fade-in-right" style="margin-bottom:8px">Step 2 — Send Your Enquiry</div>
+<h2 class="fade-in-right delay-1" style="font-size:clamp(26px,3vw,40px);font-weight:300;margin-bottom:20px">Tell me about your<br><em>context &amp; needs.</em></h2>
+<form id="contactForm" novalidate>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+<div class="form-group fade-in-right delay-2">
+<label class="form-label" for="ct-name">Full Name <span style="color:var(--accent)">*</span></label>
+<input type="text" id="ct-name" name="name" class="form-control" placeholder="Your full name" required>
+<span class="form-error">Please enter your name</span>
+</div>
+<div class="form-group fade-in-right delay-2">
+<label class="form-label" for="ct-email">Email <span style="color:var(--accent)">*</span></label>
+<input type="email" id="ct-email" name="email" class="form-control" placeholder="your@email.com" required>
+<span class="form-error">Valid email required</span>
+</div>
+</div>
+<div class="form-group fade-in-right delay-3">
+<label class="form-label" for="ct-phone">Phone (optional)</label>
+<input type="tel" id="ct-phone" name="phone" class="form-control" placeholder="+61 4xx xxx xxx">
+</div>
+<div class="form-group fade-in-right delay-3">
+<label class="form-label" for="ct-service">Service of Interest</label>
+<select id="ct-service" name="service" class="form-control">
+<option value="">Select a service</option>
+<option>Individual Supervision</option>
+<option>Group Supervision</option>
+<option>Team Reflection Sessions</option>
+<option>Cultural Intelligence Workshops</option>
+<option>Narrative + Communication Coaching</option>
+<option>Discovery Call (Free · 20 min)</option>
+<option>Not sure yet</option>
+</select>
+</div>
+<div class="form-group fade-in-right delay-3">
+<label class="form-label" for="ct-role">Your Role / Profession</label>
+<input type="text" id="ct-role" name="role" class="form-control" placeholder="e.g. Social Worker, Counsellor, Team Leader...">
+</div>
+<div class="form-group fade-in-right delay-4">
+<label class="form-label" for="ct-message">Your Message <span style="color:var(--accent)">*</span></label>
+<textarea id="ct-message" name="message" class="form-control" rows="5" placeholder="Tell me about your work, what you're navigating, and what you hope supervision might offer..." required></textarea>
+<span class="form-error">Please include a message</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px">
+<label class="form-check fade-in-right delay-5">
+<input type="checkbox" name="video">
+<span>I'd prefer a video consultation (Zoom or Teams)</span>
+</label>
+<label class="form-check fade-in-right delay-5">
+<input type="checkbox" name="newsletter" id="ct-news">
+<span>Subscribe me to occasional journal updates</span>
+</label>
+</div>
+<div class="form-success">Thank you — your enquiry has been received. I'll be in touch within 1–2 business days.</div>
+<button type="submit" class="btn btn-primary btn-lg fade-in-right" style="width:100%;justify-content:center">
+Send Enquiry
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+</button>
+</form>
+</div>
+</div>
+
+<div class="two-col" style="gap:clamp(24px,4vw,48px);margin-top:clamp(16px,4vw,40px)">
+
+<div class="fade-in" style="background:var(--bg-dark);border-radius:var(--radius-lg);padding:clamp(24px,3vw,40px)">
+<h3 style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;font-style:italic;color:rgba(245,242,236,0.9);margin-bottom:20px">Contact &amp; Meeting Options</h3>
+<div style="display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:flex-start;gap:14px">
+<div style="width:36px;height:36px;min-width:36px;background:rgba(201,168,76,0.15);border-radius:var(--radius);display:flex;align-items:center;justify-content:center">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+</div>
+<div>
+<div style="font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:rgba(245,242,236,0.3);margin-bottom:3px">Email</div>
+<a href="mailto:hello@cqsupervision.com.au" style="font-size:14px;color:rgba(245,242,236,0.85)">hello@cqsupervision.com.au</a>
+</div>
+</div>
+<div style="display:flex;align-items:flex-start;gap:14px">
+<div style="width:36px;height:36px;min-width:36px;background:rgba(201,168,76,0.15);border-radius:var(--radius);display:flex;align-items:center;justify-content:center">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M15 10l4.553-2.069A1 1 0 0121 8.87v6.26a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/></svg>
+</div>
+<div>
+<div style="font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:rgba(245,242,236,0.3);margin-bottom:3px">Zoom / Microsoft Teams</div>
+<span style="font-size:14px;color:rgba(245,242,236,0.85)">Link sent on booking confirmation</span>
+</div>
+</div>
+<div style="display:flex;align-items:flex-start;gap:14px">
+<div style="width:36px;height:36px;min-width:36px;background:rgba(201,168,76,0.15);border-radius:var(--radius);display:flex;align-items:center;justify-content:center">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .84h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+</div>
+<div>
+<div style="font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:rgba(245,242,236,0.3);margin-bottom:3px">Phone / Teams Call</div>
+<span style="font-size:14px;color:rgba(245,242,236,0.85)">Number provided after booking</span>
+<div style="font-size:11px;color:rgba(245,242,236,0.35);margin-top:3px">Microsoft Teams phone available on request</div>
+</div>
+</div>
+<div style="display:flex;align-items:flex-start;gap:14px">
+<div style="width:36px;height:36px;min-width:36px;background:rgba(201,168,76,0.15);border-radius:var(--radius);display:flex;align-items:center;justify-content:center">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+</div>
+<div>
+<div style="font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:rgba(245,242,236,0.3);margin-bottom:3px">Response Time</div>
+<span style="font-size:14px;color:rgba(245,242,236,0.85)">Within 1–2 business days</span>
+</div>
+</div>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:20px">
+<div class="fade-in delay-1" style="background:var(--gold-light);border:1px solid var(--gold);border-radius:var(--radius-lg);padding:clamp(20px,3vw,28px)">
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+<span style="font-size:11px;letter-spacing:0.15em;text-transform:uppercase;font-weight:500;color:#92400E">AAS Accredited Supervisor</span>
+</div>
+<p style="font-size:13px;color:#92400E;line-height:1.65;margin-bottom:12px">Listed on the Australasian Association of Supervision directory as an accredited Cross-Cultural Supervisor.</p>
+<a href="https://supervision.org.au/find-a-supervisor/" target="_blank" rel="noopener" class="link-arrow" style="font-size:10px;color:#92400E;border-bottom-color:transparent">View AAS Listing →</a>
+</div>
+
+<div class="fade-in delay-2" style="background:var(--surface);border:1px solid var(--border-light);border-radius:var(--radius-lg);padding:clamp(20px,3vw,28px)">
+<h4 style="font-size:14px;font-weight:600;margin-bottom:12px">Free Discovery Call</h4>
+<p style="font-size:13px;color:var(--text-muted);line-height:1.7;margin-bottom:16px">Not sure if supervision is right for you? Book a free 20-minute discovery call — no commitment, no pressure.</p>
+<button class="btn btn-accent btn-sm" style="width:100%;justify-content:center" onclick="document.getElementById('ct-service').value='Discovery Call (Free · 20 min)';document.getElementById('ct-message').focus()">
+Book Free 20-min Call
+</button>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="section" style="background:var(--surface-alt)" id="newsletter">
+<div class="container" style="max-width:600px;text-align:center">
+<div class="eyebrow fade-in">Stay Connected</div>
+<h2 class="fade-in delay-1" style="font-size:clamp(28px,4vw,48px);font-weight:300;margin-bottom:16px">Occasional reflections,<br><em>straight to your inbox.</em></h2>
+<p class="fade-in delay-2" style="font-size:14px;color:var(--text-muted);line-height:1.8;margin-bottom:32px">New journal entries, practice insights, and updates from CQ Supervision — sent occasionally, never spammy.</p>
+<form id="newsletterForm" class="fade-in delay-3" style="display:flex;gap:12px;max-width:440px;margin:0 auto;flex-wrap:wrap">
+<input type="email" class="form-control" placeholder="your@email.com" required style="flex:1;min-width:200px">
+<button type="submit" class="btn btn-primary">Subscribe</button>
+</form>
+</div>
+</section>
+
+<footer class="site-footer">
+<div class="container">
+<div class="footer-grid">
+<div class="footer-brand">
+<a href="index.html" class="nav-logo">CQ <span style="color:var(--gold)">Supervision</span></a>
+<p>Cross-Cultural Professional Supervision for practitioners working at the intersection of culture, story, and complexity.</p>
+<div style="margin-top:20px"><a href="https://supervision.org.au/find-a-supervisor/" target="_blank" rel="noopener" class="footer-badge">AAS Accredited Member</a></div>
+</div>
+<div class="footer-col"><h4>Practice</h4><a href="about.html">About</a><a href="services.html">Services</a><a href="journal.html">Journal</a><a href="contact.html">Contact</a></div>
+<div class="footer-col"><h4>Services</h4><a href="services.html">Individual Supervision</a><a href="services.html">Group Supervision</a><a href="services.html">Team Reflection</a><a href="services.html">Cultural Intelligence</a></div>
+<div class="footer-col"><h4>Connect</h4><a href="contact.html">Book a Session</a><a href="https://supervision.org.au/find-a-supervisor/" target="_blank" rel="noopener">AAS Directory</a><a href="workspace.html" style="color:rgba(245,242,236,0.2);font-size:11px;margin-top:16px">Practitioner Login</a></div>
+</div>
+<div class="footer-bottom">
+<span>© 2026 CQ Supervision · All rights reserved</span>
+<span class="footer-accreditation">Australasian Association of Supervision · Accredited Cross-Cultural Supervisor</span>
+</div>
+</div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/forms.js"></script>
+</body>
+</html>
